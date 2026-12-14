@@ -82,11 +82,16 @@ public sealed partial class TreeItem : PanelContainer
     public void UpdateIcon()
     {
         if (Body.ChildCount == 0)
+        {
             Icon.Texture = Tree.IconNoChildren;
+            Icon.Modulate = Tree.IconNoChildrenColor;
+        }
         else
+        {
             Icon.Texture = Expanded ? Tree.IconExpanded : Tree.IconCollapsed;
+            Icon.Modulate = Tree.IconColor;
+        }
 
-        Icon.Modulate = Tree.IconColor;
         Icon.Visible = Icon.Texture != null || !Tree.HideEmptyIcon;
     }
 }

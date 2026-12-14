@@ -23,6 +23,7 @@ public sealed partial class FancyTree : Control
     public const string StylePropertyLineWidth = "LineWidth";
     public const string StylePropertyLineColor = "LineColor";
     public const string StylePropertyIconColor = "IconColor";
+    public const string StylePropertyIconNoChildrenColor = "IconNoChildrenColor";
     public const string StylePropertyIconExpanded = "IconExpanded";
     public const string StylePropertyIconCollapsed = "IconCollapsed";
     public const string StylePropertyIconNoChildren = "IconNoChildren";
@@ -49,6 +50,7 @@ public sealed partial class FancyTree : Control
     ///     Color used to modulate the icon textures.
     /// </summary>
     public Color IconColor = Color.White;
+    public Color IconNoChildrenColor = Color.LightGray;
 
     /// <summary>
     ///     Width of the lines connecting parents & their child entries.
@@ -95,6 +97,7 @@ public sealed partial class FancyTree : Control
     private void LoadIcons()
     {
         IconColor = TryGetStyleProperty(StylePropertyIconColor, out Color color) ? color : Color.White;
+        IconNoChildrenColor = TryGetStyleProperty(StylePropertyIconNoChildrenColor, out Color noChildrenColor) ? noChildrenColor : Color.LightGray;
 
         if (!TryGetStyleProperty(StylePropertyIconExpanded, out IconExpanded))
             IconExpanded = _resCache.GetTexture(DefaultIconExpanded);
